@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-06-03T13:53:36.537Z",
+  "quotes": {
+    "IONQ": {
+      "date": "2026-06-03",
+      "price": 70.27,
+      "high": 70.4813003540039,
+      "low": 68.30000305175781,
+      "close": 70.2699966430664,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "RGTI": {
+      "date": "2026-06-03",
+      "price": 25.335,
+      "high": 26.59000015258789,
+      "low": 24.610000610351562,
+      "close": 25.334999084472656,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "QBTS": {
+      "date": "2026-06-03",
+      "price": 28.36,
+      "high": 29.55940055847168,
+      "low": 27.829999923706055,
+      "close": 28.360000610351562,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "OKLO": {
+      "date": "2026-06-03",
+      "price": 67.28,
+      "high": 70.72000122070312,
+      "low": 66,
+      "close": 67.27999877929688,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "SMR": {
+      "date": "2026-06-03",
+      "price": 12.615,
+      "high": 13.430000305175781,
+      "low": 12.359999656677246,
+      "close": 12.614999771118164,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "CEG": {
+      "date": "2026-06-03",
+      "price": 267.67,
+      "high": 274.5,
+      "low": 266.6000061035156,
+      "close": 267.6700134277344,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "STX": {
+      "date": "2026-06-03",
+      "price": 943.54,
+      "high": 955.9749755859375,
+      "low": 929,
+      "close": 943.5399780273438,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "WDC": {
+      "date": "2026-06-03",
+      "price": 590.12,
+      "high": 597.7498779296875,
+      "low": 571.7999877929688,
+      "close": 590.1199951171875,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "MU": {
+      "date": "2026-06-03",
+      "price": 1058.535,
+      "high": 1088.7099609375,
+      "low": 1040.5,
+      "close": 1058.5350341796875,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "HOOD": {
+      "date": "2026-06-03",
+      "price": 84.715,
+      "high": 86.81500244140625,
+      "low": 83.63999938964844,
+      "close": 84.71499633789062,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "MSTR": {
+      "date": "2026-06-03",
+      "price": 136.78,
+      "high": 138.17999267578125,
+      "low": 133.5800018310547,
+      "close": 136.77999877929688,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "COIN": {
+      "date": "2026-06-03",
+      "price": 168.63,
+      "high": 172,
+      "low": 168.25999450683594,
+      "close": 168.6300048828125,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "CORZ": {
+      "date": "2026-06-03",
+      "price": 28.73,
+      "high": 29.691499710083008,
+      "low": 28.559999465942383,
+      "close": 28.729999542236328,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "BE": {
+      "date": "2026-06-03",
+      "price": 291.89,
+      "high": 297.79998779296875,
+      "low": 284.489990234375,
+      "close": 291.8900146484375,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "PLTR": {
+      "date": "2026-06-03",
+      "price": 145.48,
+      "high": 151.67999267578125,
+      "low": 144.6999969482422,
+      "close": 145.47999572753906,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "TSLA": {
+      "date": "2026-06-03",
+      "price": 423.25,
+      "high": 425.1199951171875,
+      "low": 416,
+      "close": 423.25,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "ENPH": {
+      "date": "2026-06-03",
+      "price": 69.57,
+      "high": 72.80000305175781,
+      "low": 69.4000015258789,
+      "close": 69.56999969482422,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "RIVN": {
+      "date": "2026-06-03",
+      "price": 17.62,
+      "high": 17.80500030517578,
+      "low": 16.915000915527344,
+      "close": 17.6200008392334,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "TSM": {
+      "date": "2026-06-03",
+      "price": 439.596,
+      "high": 450.1636047363281,
+      "low": 434.5249938964844,
+      "close": 439.5956115722656,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "NVDA": {
+      "date": "2026-06-03",
+      "price": 217.18,
+      "high": 222.82000732421875,
+      "low": 216.04559326171875,
+      "close": 217.17999267578125,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "FCX": {
+      "date": "2026-06-03",
+      "price": 69.88,
+      "high": 71.58000183105469,
+      "low": 69.27999877929688,
+      "close": 69.87999725341797,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "XOM": {
+      "date": "2026-06-03",
+      "price": 151.67,
+      "high": 152.3699951171875,
+      "low": 150.11000061035156,
+      "close": 151.6699981689453,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    },
+    "WMT": {
+      "date": "2026-06-03",
+      "price": 115.44,
+      "high": 116.2699966430664,
+      "low": 112.97000122070312,
+      "close": 115.44000244140625,
+      "currency": "USD",
+      "source": "Yahoo Finance chart"
+    }
+  }
+}

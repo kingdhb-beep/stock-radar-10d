@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>美股10日新闻预判雷达</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">10D</div>
+          <div>
+            <strong>新闻预判雷达</strong>
+            <span>US short-term event intelligence</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item is-active" type="button">雷达首页</button>
+          <button class="nav-item" type="button">事件日历</button>
+          <button class="nav-item" type="button">股票池</button>
+          <button class="nav-item" type="button">模型依据</button>
+        </nav>
+
+        <section class="source-panel">
+          <h2>未来10日数据入口</h2>
+          <ul>
+            <li>财报日历与公司IR事件</li>
+            <li>SEC 8-K / 10-Q / 10-K窗口</li>
+            <li>FOMC、CPI、PPI、EIA库存</li>
+            <li>商品、美元、利率、期权波动</li>
+            <li>过去90日同类新闻模式</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Prototype</p>
+            <h1>美股未来10个交易日新闻预测</h1>
+          </div>
+          <div class="run-status">
+            <span>模拟扫描池</span>
+            <strong>216</strong>
+            <span>只股票</span>
+          </div>
+        </header>
+
+        <section class="calendar-panel" aria-label="月度Top 5预测日历">
+          <div class="calendar-title-row">
+            <div>
+              <p class="eyebrow">Highest conviction</p>
+              <h2 id="calendarTitle">2026年6月 入场确认型高置信度日历</h2>
+            </div>
+            <div class="calendar-legend" aria-label="验证状态说明">
+              <span><i class="legend-dot pending"></i>等待10日后验证</span>
+              <span><i class="legend-dot hit"></i>达标，绿色越深越超预期</span>
+              <span><i class="legend-dot miss"></i>未达标，红色越深偏离越大</span>
+            </div>
+          </div>
+
+          <div class="risk-filter-panel" aria-label="风控过滤器">
+            <label class="filter-toggle">
+              <input type="checkbox" id="filterEarnings" checked />
+              <span>事件窗口4天轻扣分</span>
+            </label>
+            <label class="filter-toggle">
+              <input type="checkbox" id="filterVolume" checked />
+              <span>量能目标 ≥ <strong id="volumeValue">70</strong></span>
+            </label>
+            <input class="range-control" type="range" id="volumeThreshold" min="45" max="85" value="70" />
+            <label class="filter-toggle">
+              <input type="checkbox" id="filterReward" checked />
+              <span>盈亏比目标 ≥ <strong id="rewardValue">1.6</strong></span>
+            </label>
+            <input class="range-control" type="range" id="rewardThreshold" min="1.2" max="3" step="0.1" value="1.6" />
+            <div class="filter-summary" id="filterSummary">过滤器准备中</div>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </section>
+
+        <section class="control-strip" aria-label="筛选器">
+          <button class="chip is-selected" type="button" data-filter="all">全部</button>
+          <button class="chip" type="button" data-filter="tech">热门科技</button>
+          <button class="chip" type="button" data-filter="resource">资源股</button>
+          <button class="chip" type="button" data-filter="global500">全球500强</button>
+          <button class="chip" type="button" data-filter="highImpact">高冲击</button>
+        </section>
+
+        <section class="metric-grid" aria-label="汇总指标">
+          <article class="metric">
+            <span>高概率新闻</span>
+            <strong>34</strong>
+            <p>概率超过60%的未来事件</p>
+          </article>
+          <article class="metric">
+            <span>高冲击风险</span>
+            <strong>11</strong>
+            <p>低概率但可能改变定价</p>
+          </article>
+          <article class="metric">
+            <span>宏观窗口</span>
+            <strong>5</strong>
+            <p>未来10日会影响全市场</p>
+          </article>
+          <article class="metric">
+            <span>模型可信度</span>
+            <strong>B+</strong>
+            <p>基于事件可验证性加权</p>
+          </article>
+        </section>
+
+        <section class="workspace">
+          <div class="radar-column">
+            <div class="section-heading">
+              <h2>今日新闻预测优先级</h2>
+              <span>按概率、冲击、可信度综合排序</span>
+            </div>
+            <div class="stock-list" id="stockList"></div>
+          </div>
+
+          <section class="detail-panel" aria-live="polite">
+            <div class="detail-head">
+              <div>
+                <p class="eyebrow" id="detailGroup">热门科技</p>
+                <h2 id="detailName">NVDA Nvidia</h2>
+              </div>
+              <div class="score-ring">
+                <span id="detailScore">88</span>
+                <small>可信度</small>
+              </div>
+            </div>
+
+            <div class="thesis">
+              <h3>10日核心预判</h3>
+              <p id="detailThesis"></p>
+            </div>
+
+            <div class="timeline">
+              <div class="timeline-head">
+                <h3>未来10日新闻概率分布</h3>
+                <span>越靠右越接近第10个交易日</span>
+              </div>
+              <div class="timeline-track" id="timelineTrack"></div>
+            </div>
+
+            <div class="scenario-grid" id="scenarioGrid"></div>
+
+            <div class="evidence-grid">
+              <section>
+                <h3>依据链条</h3>
+                <ul id="evidenceList"></ul>
+              </section>
+              <section>
+                <h3>验证指标</h3>
+                <ul id="validationList"></ul>
+              </section>
+            </div>
+
+            <section class="news-shapes">
+              <h3>可能出现的新闻形态</h3>
+              <div id="headlineList"></div>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

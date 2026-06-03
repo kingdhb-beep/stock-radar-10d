@@ -1,0 +1,552 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>May 2026 Backtest</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; width: 1800px; min-height: 1240px; font-family: Inter, Arial, sans-serif; color: #17201c; background: #f4f6f1; }
+      .page { padding: 38px; }
+      .top { display: grid; grid-template-columns: 1fr 520px; gap: 24px; align-items: end; margin-bottom: 22px; }
+      .eyebrow { margin: 0 0 8px; color: #1b6b51; font-size: 19px; font-weight: 850; letter-spacing: .02em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: 56px; line-height: 1.04; letter-spacing: 0; }
+      .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+      .metric { padding: 16px; border: 1px solid #d7ddd3; border-radius: 8px; background: #fff; }
+      .metric span { color: #65716a; font-size: 15px; }
+      .metric strong { display: block; margin-top: 6px; font-size: 34px; }
+      .note { margin: 0 0 18px; color: #526058; font-size: 18px; line-height: 1.45; }
+      .legend { display: flex; gap: 16px; margin-bottom: 16px; color: #516159; font-size: 16px; }
+      .legend span { display: inline-flex; align-items: center; gap: 7px; }
+      .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+      .dot.green { background: #136b4d; }
+      .dot.red { background: #9e352e; }
+      .dot.gray { background: #9aa59f; }
+      .calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+      .weekday { padding: 10px; border-radius: 8px; color: #5c6861; background: #e9eee9; font-size: 15px; font-weight: 800; text-align: center; }
+      .day { min-height: 176px; padding: 11px; border: 1px solid #d7ddd3; border-radius: 8px; background: #fff; }
+      .day.closed { background: #ecefea; color: #8b958f; }
+      .day-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+      .num { font-size: 23px; font-weight: 900; }
+      .verify { color: #66716b; font-size: 13px; }
+      .closed-text { margin-top: 52px; text-align: center; font-size: 17px; }
+      .picks { display: grid; gap: 6px; }
+      .pick { min-height: 25px; padding: 5px 7px; border-radius: 5px; display: grid; grid-template-columns: 44px 1fr 1fr; gap: 6px; align-items: center; font-size: 13px; line-height: 1.1; background: #edf1ed; }
+      .pick strong { font-size: 13px; }
+      .hit1 { background: #dcefe8; }
+      .hit2 { color: #f8fffb; background: #31906b; }
+      .hit3 { color: #f8fffb; background: #12684c; }
+      .miss1 { background: #f3e2df; }
+      .miss2 { color: #fff8f7; background: #bd6258; }
+      .miss3 { color: #fff8f7; background: #91342d; }
+      .pending { background: #ecefed; color: #5d6661; }
+      .canceled { background: #f0ede7; color: #7b6f62; }
+      .empty-signal { min-height: 112px; border: 1px dashed #c9d0ca; border-radius: 6px; display: grid; place-items: center; color: #7d8781; background: #f7f9f7; font-size: 14px; }
+      .bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+      .panel { padding: 18px; border: 1px solid #d7ddd3; border-radius: 8px; background: #fff; }
+      .panel h2 { margin: 0 0 12px; font-size: 24px; }
+      .top-list { display: grid; gap: 9px; }
+      .top-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 10px; padding: 10px 12px; border-radius: 7px; background: #f5f7f5; font-size: 18px; }
+      .top-row strong { font-size: 20px; }
+      .disclaimer { margin: 10px 0 0; color: #68736d; font-size: 14px; line-height: 1.45; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="top">
+        <div>
+          <p class="eyebrow">Weighted 10D forecast backtest</p>
+          <h1>2026年5月：入场确认 + 取消信号 + 区间目标</h1>
+        </div>
+        <div class="summary">
+          <div class="metric"><span>确认入场 / 取消</span><strong>26 / 18</strong></div>
+          <div class="metric"><span>方向命中率</span><strong>93%</strong></div>
+          <div class="metric"><span>区间命中率</span><strong>50%</strong></div>
+          <div class="metric"><span>平均绝对波动 预/实</span><strong>+11.8% / +13.2%</strong></div>
+        </div>
+      </section>
+      <p class="note">规则：只显示 A 级高置信度信号，预测绝对波动 6%-20%、方向边际 ≥8、风控质量 ≥68%、每天最多3只。入场确认：看涨必须在2个交易日内突破信号日高点，看跌必须跌破信号日低点；否则取消信号。区间目标：看涨为 +6% 到预测上限，看跌为 -6% 到预测下限；完整目标命中 5/14。原始候选 300 条，其中 194 条被扣分：事件 85、量能 120、盈亏比 59。</p>
+      <div class="legend">
+        <span><i class="dot green"></i>达标 / 超预期</span>
+        <span><i class="dot red"></i>未达标</span>
+        <span><i class="dot gray"></i>待验证</span>
+      </div>
+      <section class="calendar"><div class="weekday">Sun</div><div class="weekday">Mon</div><div class="weekday">Tue</div><div class="weekday">Wed</div><div class="weekday">Thu</div><div class="weekday">Fri</div><div class="weekday">Sat</div><article class="day closed empty"></article><article class="day closed empty"></article><article class="day closed empty"></article><article class="day closed empty"></article><article class="day closed empty"></article>
+    <article class="day">
+      <div class="day-head">
+        <span class="num">1</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        <div class="empty-signal">无A级信号</div>
+      </div>
+    </article>
+  <article class="day closed"><div class="num">2</div><div class="closed-text">休市</div></article><article class="day closed"><div class="num">3</div><div class="closed-text">休市</div></article>
+    <article class="day">
+      <div class="day-head">
+        <span class="num">4</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        <div class="empty-signal">无A级信号</div>
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">5</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        <div class="empty-signal">无A级信号</div>
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">6</span>
+        <span class="verify">验 05/20</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick canceled">
+                <strong>OKLO</strong>
+                <span>触 $69.25</span>
+                <span>区 -6-15.8%</span>
+              </div>
+            
+              <div class="pick hit1">
+                <strong>HOOD</strong>
+                <span>入 $76.19</span>
+                <span>实 -0.6%</span>
+              </div>
+            
+              <div class="pick canceled">
+                <strong>BE</strong>
+                <span>触 $299.00</span>
+                <span>区 +6-9.5%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">7</span>
+        <span class="verify">验 05/21</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick hit2">
+                <strong>BE</strong>
+                <span>入 $285.18</span>
+                <span>实 +8.0%</span>
+              </div>
+            
+              <div class="pick hit1">
+                <strong>STX</strong>
+                <span>入 $771.29</span>
+                <span>实 +5.1%</span>
+              </div>
+            
+              <div class="pick miss3">
+                <strong>HOOD</strong>
+                <span>入 $75.46</span>
+                <span>实 +0.6%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">8</span>
+        <span class="verify">验 05/22</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick hit1">
+                <strong>STX</strong>
+                <span>入 $802.13</span>
+                <span>实 +1.3%</span>
+              </div>
+            
+              <div class="pick hit2">
+                <strong>BE</strong>
+                <span>入 $272.56</span>
+                <span>实 +11.0%</span>
+              </div>
+            
+              <div class="pick canceled">
+                <strong>HOOD</strong>
+                <span>触 $74.25</span>
+                <span>区 -6-10.8%</span>
+              </div>
+            
+      </div>
+    </article>
+  <article class="day closed"><div class="num">9</div><div class="closed-text">休市</div></article><article class="day closed"><div class="num">10</div><div class="closed-text">休市</div></article>
+    <article class="day">
+      <div class="day-head">
+        <span class="num">11</span>
+        <span class="verify">验 05/26</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick canceled">
+                <strong>STX</strong>
+                <span>触 $841.31</span>
+                <span>区 +6-11.9%</span>
+              </div>
+            
+              <div class="pick canceled">
+                <strong>MU</strong>
+                <span>触 $818.67</span>
+                <span>区 +6-17.6%</span>
+              </div>
+            
+              <div class="pick hit1">
+                <strong>BE</strong>
+                <span>入 $296.39</span>
+                <span>实 +2.0%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">12</span>
+        <span class="verify">验 05/27</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick hit3">
+                <strong>MU</strong>
+                <span>入 $782.76</span>
+                <span>实 +18.6%</span>
+              </div>
+            
+              <div class="pick hit1">
+                <strong>STX</strong>
+                <span>入 $833.06</span>
+                <span>实 +4.5%</span>
+              </div>
+            
+              <div class="pick hit1">
+                <strong>BE</strong>
+                <span>入 $289.45</span>
+                <span>实 +1.5%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">13</span>
+        <span class="verify">验 05/28</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick canceled">
+                <strong>MU</strong>
+                <span>触 $814.95</span>
+                <span>区 +6-14.0%</span>
+              </div>
+            
+              <div class="pick hit3">
+                <strong>QBTS</strong>
+                <span>入 $22.39</span>
+                <span>实 +31.7%</span>
+              </div>
+            
+              <div class="pick hit3">
+                <strong>IONQ</strong>
+                <span>入 $56.18</span>
+                <span>实 +24.8%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">14</span>
+        <span class="verify">验 05/29</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick canceled">
+                <strong>MU</strong>
+                <span>触 $812.00</span>
+                <span>区 +6-13.9%</span>
+              </div>
+            
+              <div class="pick canceled">
+                <strong>STX</strong>
+                <span>触 $838.60</span>
+                <span>区 +6-10.2%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">15</span>
+        <span class="verify">验 06/01</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick hit3">
+                <strong>MU</strong>
+                <span>入 $749.59</span>
+                <span>实 +38.1%</span>
+              </div>
+            
+      </div>
+    </article>
+  <article class="day closed"><div class="num">16</div><div class="closed-text">休市</div></article><article class="day closed"><div class="num">17</div><div class="closed-text">休市</div></article>
+    <article class="day">
+      <div class="day-head">
+        <span class="num">18</span>
+        <span class="verify">验 06/02</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick canceled">
+                <strong>MU</strong>
+                <span>触 $757.00</span>
+                <span>区 +6-12.2%</span>
+              </div>
+            
+              <div class="pick hit3">
+                <strong>IONQ</strong>
+                <span>入 $52.20</span>
+                <span>实 +36.8%</span>
+              </div>
+            
+              <div class="pick canceled">
+                <strong>WDC</strong>
+                <span>触 $487.00</span>
+                <span>区 +6-11.1%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">19</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick pending">
+                <strong>MU</strong>
+                <span>入 $725.95</span>
+                <span>区 +6-11.1%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">20</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick canceled">
+                <strong>QBTS</strong>
+                <span>触 $18.32</span>
+                <span>区 -6-13.9%</span>
+              </div>
+            
+              <div class="pick canceled">
+                <strong>OKLO</strong>
+                <span>触 $56.64</span>
+                <span>区 -6-13.5%</span>
+              </div>
+            
+              <div class="pick canceled">
+                <strong>RGTI</strong>
+                <span>触 $15.85</span>
+                <span>区 -6-13.9%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">21</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick pending">
+                <strong>IONQ</strong>
+                <span>入 $61.12</span>
+                <span>区 +6-12.8%</span>
+              </div>
+            
+              <div class="pick pending">
+                <strong>MU</strong>
+                <span>入 $764.90</span>
+                <span>区 +6-9.9%</span>
+              </div>
+            
+              <div class="pick pending">
+                <strong>BE</strong>
+                <span>入 $318.49</span>
+                <span>区 +6-11.4%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">22</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick canceled">
+                <strong>OKLO</strong>
+                <span>触 $65.13</span>
+                <span>区 -6-12.3%</span>
+              </div>
+            
+              <div class="pick pending">
+                <strong>CEG</strong>
+                <span>入 $286.99</span>
+                <span>区 -6-10.1%</span>
+              </div>
+            
+              <div class="pick canceled">
+                <strong>SMR</strong>
+                <span>触 $11.14</span>
+                <span>区 -6-10.9%</span>
+              </div>
+            
+      </div>
+    </article>
+  <article class="day closed"><div class="num">23</div><div class="closed-text">休市</div></article><article class="day closed"><div class="num">24</div><div class="closed-text">休市</div></article><article class="day closed"><div class="num">25</div><div class="closed-text">休市</div></article>
+    <article class="day">
+      <div class="day-head">
+        <span class="num">26</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick pending">
+                <strong>QBTS</strong>
+                <span>入 $26.33</span>
+                <span>区 -6-19.8%</span>
+              </div>
+            
+              <div class="pick pending">
+                <strong>RGTI</strong>
+                <span>入 $23.72</span>
+                <span>区 -6-19.8%</span>
+              </div>
+            
+              <div class="pick pending">
+                <strong>OKLO</strong>
+                <span>入 $68.08</span>
+                <span>区 -6-14.3%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">27</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick canceled">
+                <strong>QBTS</strong>
+                <span>触 $25.69</span>
+                <span>区 -6-19.8%</span>
+              </div>
+            
+              <div class="pick canceled">
+                <strong>RGTI</strong>
+                <span>触 $23.62</span>
+                <span>区 -6-19.8%</span>
+              </div>
+            
+              <div class="pick pending">
+                <strong>OKLO</strong>
+                <span>入 $65.37</span>
+                <span>区 -6-14.7%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">28</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick canceled">
+                <strong>SMR</strong>
+                <span>触 $11.54</span>
+                <span>区 -6-13.4%</span>
+              </div>
+            
+      </div>
+    </article>
+  
+    <article class="day">
+      <div class="day-head">
+        <span class="num">29</span>
+        <span class="verify">验 --</span>
+      </div>
+      <div class="picks">
+        
+              <div class="pick pending">
+                <strong>QBTS</strong>
+                <span>入 $30.16</span>
+                <span>区 +6-15.3%</span>
+              </div>
+            
+              <div class="pick pending">
+                <strong>RGTI</strong>
+                <span>入 $26.56</span>
+                <span>区 +6-16.2%</span>
+              </div>
+            
+              <div class="pick pending">
+                <strong>MSTR</strong>
+                <span>入 $148.20</span>
+                <span>区 -6-11.3%</span>
+              </div>
+            
+      </div>
+    </article>
+  <article class="day closed"><div class="num">30</div><div class="closed-text">休市</div></article><article class="day closed"><div class="num">31</div><div class="closed-text">休市</div></article></section>
+      <section class="bottom">
+        <div class="panel">
+          <h2>5月已验证实际波动最大的5条</h2>
+          <div class="top-list">
+            <div class="top-row"><strong>MU</strong><span>Micron</span><b>+38.1%</b></div><div class="top-row"><strong>IONQ</strong><span>IonQ</span><b>+36.8%</b></div><div class="top-row"><strong>QBTS</strong><span>D-Wave Quantum</span><b>+31.7%</b></div><div class="top-row"><strong>IONQ</strong><span>IonQ</span><b>+24.8%</b></div><div class="top-row"><strong>MU</strong><span>Micron</span><b>+18.6%</b></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h2>下一版股票池调整</h2>
+          <p class="disclaimer">这版把目标从“必须完整达到预测百分比”拆成方向命中和目标命中。5月样本中，方向命中率达到100%，但完整目标命中率约52%。实盘上应先用方向做入场观察，再用价格触发和止损控制收益。</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

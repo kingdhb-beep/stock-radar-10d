@@ -15,7 +15,7 @@ npm run serve
 
 把这个目录上传到 GitHub 仓库，并启用 GitHub Pages。仓库使用 `main` 分支后，`.github/workflows/static-site.yml` 会自动部署静态网站。
 
-自动更新时间：北京时间每天 10:00，等于 UTC 02:00。
+自动更新时间：北京时间每天 02:00、10:00、16:00、21:00。
 
 ## 注意
 

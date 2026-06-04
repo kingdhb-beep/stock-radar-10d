@@ -642,6 +642,7 @@ function renderCalendar() {
                   <strong>${pick.ticker}</strong>
                   <span>${pick.entryLabel}</span>
                   <span class="move">${formatMove(pick.predictedReturn)}</span>
+                  <span class="live-price">${pick.livePriceLabel}</span>
                 </button>
               `
                   )
@@ -669,6 +670,7 @@ function buildDailyPicks(day, targetDate, today) {
       const actualReturn = null;
       const risk = evaluateRisk(stock.ticker, predictedReturn, date);
       const entry = entryTriggerFor(stock.ticker, predictedReturn, formatDate(date));
+      const liveQuote = currentQuotes[stock.ticker];
       const result = resolvePrediction(predictedReturn, actualReturn, targetDate, today);
       return {
         ticker: stock.ticker,
@@ -678,9 +680,12 @@ function buildDailyPicks(day, targetDate, today) {
         risk,
         direction,
         entryLabel: entry.price ? `${entry.operator}$${entry.price.toFixed(2)}` : "待行情",
+        livePriceLabel: liveQuote?.price
+          ? `现 $${liveQuote.price.toFixed(2)} · ${formatQuoteTime(liveQuote.quoteTime ?? quoteGeneratedAt)}`
+          : "现价待更新",
         rankScore: Math.abs(predictedReturn) * (0.65 + risk.qualityScore) + direction.margin * 1.4,
         title: entry.price
-          ? `${stock.ticker}: ${formatDate(targetDate)} 验证，A级信号；基准行情 ${entry.quoteDate}；${entry.direction === "long" ? "价格突破" : "价格跌破"} $${entry.price.toFixed(2)} 才入场，否则2个交易日后取消；目标区间 ${intervalText(predictedReturn)}，方向边际 ${direction.margin.toFixed(1)}，风控质量 ${(risk.qualityScore * 100).toFixed(0)}，${result.label}`
+          ? `${stock.ticker}: 当前价 ${liveQuote?.price ? `$${liveQuote.price.toFixed(2)}` : "待更新"}；${formatDate(targetDate)} 验证，A级信号；基准行情 ${entry.quoteDate}；${entry.direction === "long" ? "价格突破" : "价格跌破"} $${entry.price.toFixed(2)} 才入场，否则2个交易日后取消；目标区间 ${intervalText(predictedReturn)}，方向边际 ${direction.margin.toFixed(1)}，风控质量 ${(risk.qualityScore * 100).toFixed(0)}，${result.label}`
           : `${stock.ticker}: ${formatDate(targetDate)} 验证，A级信号；${entry.quoteDate} 尚无当日行情，暂不显示入场价；目标区间 ${intervalText(predictedReturn)}`
       };
     })
@@ -873,6 +878,20 @@ function formatGeneratedAt(value) {
   }).format(date);
 }
 
+function formatQuoteTime(value) {
+  if (!value) return "待更新";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "待更新";
+  return new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).format(date);
+}
+
 function applyLatestTradingDate() {
   const latestDate = Object.values(dailyBars)
     .flat()
@@ -923,6 +942,10 @@ function renderStockList() {
               <span class="company">${stock.company}</span>
             </div>
             <span class="impact"><strong>${stock.score}</strong>${stock.impact}</span>
+          </div>
+          <div class="stock-live">
+            <strong>${currentQuotes[stock.ticker]?.price ? `$${currentQuotes[stock.ticker].price.toFixed(2)}` : "待更新"}</strong>
+            <span>${currentQuotes[stock.ticker]?.quoteTime ? formatQuoteTime(currentQuotes[stock.ticker].quoteTime) : "当前行情待更新"}</span>
           </div>
           <p>${stock.summary}</p>
           <div class="tags">
@@ -1022,10 +1045,12 @@ async function loadCurrentQuotes() {
     currentQuotes = payload.quotes ?? {};
     quoteGeneratedAt = payload.generatedAt ?? null;
     renderCalendar();
+    renderStockList();
   } catch (error) {
     currentQuotes = {};
     quoteGeneratedAt = null;
     renderCalendar();
+    renderStockList();
   }
 }
 

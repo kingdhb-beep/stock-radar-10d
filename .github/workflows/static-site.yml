@@ -4,8 +4,8 @@ on:
   push:
     branches: ["main"]
   schedule:
-    # Beijing 10:00 = UTC 02:00. Run on US trading weekdays.
-    - cron: "0 2 * * 1-5"
+    # Beijing 10:00 = UTC 02:00.
+    - cron: "0 2 * * *"
   workflow_dispatch:
 
 permissions:

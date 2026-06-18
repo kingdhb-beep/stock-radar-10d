@@ -15,6 +15,19 @@ npm run serve
 
 把这个目录上传到 GitHub 仓库，并启用 GitHub Pages。仓库使用 `main` 分支后，`.github/workflows/static-site.yml` 会自动部署静态网站。
 
+## 自定义域名
+
+当前站点主域名为 `teenpatti123.com`。
+
+如果需要把域名指向 GitHub Pages，请在 DNS 后台为根域名添加以下 A 记录：
+
+- `185.199.108.153`
+- `185.199.109.153`
+- `185.199.110.153`
+- `185.199.111.153`
+
+完成后，在 GitHub Pages 设置里确认自定义域名为 `teenpatti123.com`，并等待 DNS 生效。
+
 自动更新时间：北京时间每天 02:00、10:00、16:00、21:00。
 
 ## 注意
